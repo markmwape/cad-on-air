@@ -3,6 +3,11 @@ import sys
 import traceback
 from typing import Optional, Dict, Any, List
 
+# Resolve paths relative to this file so the app works from any working directory
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUTPUT_DIR = os.path.join(BASE_DIR, "generated_files")
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from fastapi.responses import FileResponse, JSONResponse
@@ -296,10 +301,9 @@ async def generate_cad(request: ShapeRequest):
             )
         
         # Define output path for the generated CAD file
-        output_dir = "/Users/markbonganimwape/Desktop/CAD on AIR/"
-        if not os.path.exists(output_dir):
-            os.makedirs(output_dir)
-            print(f"Created output directory: {output_dir}")
+        output_dir = OUTPUT_DIR
+        os.makedirs(output_dir, exist_ok=True)
+        print(f"Output directory: {output_dir}")
         
         # Prepare filename and path
         extension = SUPPORTED_FORMATS[request.output_format]["extension"]
